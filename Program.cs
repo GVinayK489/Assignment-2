@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using AssignmentSystem;
 
 public abstract class Assignment
 {
@@ -57,14 +58,28 @@ public abstract class Assignment
 
     public Assignment(string _name, DateTime _releaseDate, DateTime _submissionDeadline, float _contribution)
     {
-        name = _name;
-        releaseDate = _releaseDate;
-        submissionDeadline = _submissionDeadline;
-        contribution = _contribution;
+        if (_name == "")
+            name = "Assignment";
+        else
+            name = _name;
+
+        if (_releaseDate < new DateTime(2025, 1, 1))
+            releaseDate = new DateTime(2025, 1, 1);
+        else
+            releaseDate = _releaseDate;
+
+        if (_submissionDeadline < new DateTime(2025, 1, 1))
+            submissionDeadline = new DateTime(2025, 1, 1);
+        else
+            submissionDeadline = _submissionDeadline;
+
+        if (_contribution < 0 || _contribution > 100)
+            contribution = 100;
+        else
+            contribution = _contribution;
     }
 }
-
-class Program
+    class Program
 {
     static void Main(string[] args)
     {
@@ -88,11 +103,11 @@ class Program
 
         Console.WriteLine("\nFive Assignments:");
 
-        Exam a1 = new Exam("Test 1", new DateTime(2025, 1, 1), new DateTime(2025, 2, 1), 100);
-        Exam a2 = new Exam("Test 2", new DateTime(2025, 2, 1), new DateTime(2025, 3, 1), 50);
-        Exam a3 = new Exam("Test 3", new DateTime(2025, 3, 1), new DateTime(2025, 4, 1), 100);
-        Exam a4 = new Exam("Test 4", new DateTime(2025, 4, 1), new DateTime(2025, 5, 1), 75);
-        Exam a5 = new Exam("Test 5", new DateTime(2025, 5, 1), new DateTime(2025, 6, 1), 25);
+        Exam a1 = new Exam("Test 1", new DateTime(2025, 1, 1), new DateTime(2025, 2, 1), 100,"CM101", new DateTime(2025, 2, 1, 10, 0, 0 ));
+        Exam a2 = new Exam("Test 2", new DateTime(2025, 2, 1), new DateTime(2025, 3, 1), 50, "CM102", new DateTime(2025, 3, 1, 10, 0, 0));
+        Exam a3 = new Exam("Test 3", new DateTime(2025, 3, 1), new DateTime(2025, 4, 1), 100,"CM103", new DateTime(2025, 4, 1, 10, 0, 0));
+        Exam a4 = new Exam("Test 4", new DateTime(2025, 4, 1), new DateTime(2025, 5, 1), 75, "CM104", new DateTime(2025, 5, 1, 10, 0, 0));
+        Exam a5 = new Exam("Test 5", new DateTime(2025, 5, 1), new DateTime(2025, 6, 1), 25, "CM105", new DateTime(2025, 6, 1, 10, 0, 0));
 
         Console.WriteLine("Test 1");
         Console.WriteLine("Name: " + a1.GetName());
@@ -133,8 +148,8 @@ class Program
 
         Exam[] arr = new Exam[2];
 
-        arr[0] = new Exam("Assignment 1", new DateTime(2025, 2, 26), new DateTime(2025, 4, 11), 50);
-        arr[1] = new Exam("Assignment 2", new DateTime(2025, 2, 26), new DateTime(2025, 4, 20), 50);
+        arr[0] = new Exam("Assignment 1", new DateTime(2025, 2, 26), new DateTime(2025, 4, 11), 50, "CM201", new DateTime(2025, 4, 11, 10, 0, 0));
+        arr[1] = new Exam("Assignment 2", new DateTime(2025, 2, 26), new DateTime(2025, 4, 20), 50, "CM202", new DateTime(2025, 4, 20, 10, 0, 0));
 
         float total = 0;
 
@@ -174,6 +189,7 @@ class Program
         CourseWork cw2 = new CourseWork();
         cw2.inputCourseWork();
         cw2.DisplayDetails();
+
 
 
 
